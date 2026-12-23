@@ -11,11 +11,6 @@ export default function ContactSection() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [submittedData, setSubmittedData] = useState<{
-    name: string;
-    email: string;
-    message: string;
-  } | null>(null);
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -34,19 +29,9 @@ export default function ContactSection() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setSubmittedData({
-      name: name.trim(),
-      email: email.trim(),
-      message: message.trim(),
-    });
-  };
-
-  const handleReset = () => {
-    setName('');
-    setEmail('');
-    setMessage('');
-    setErrors({});
-    setSubmittedData(null);
+    const subject = `Portfolio message from ${name.trim()}`;
+    const body = `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`;
+    window.location.href = `mailto:${PORTFOLIO_PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -57,7 +42,7 @@ export default function ContactSection() {
     >
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Open-sky minimalist correspondence — zero enclosing boxes */}
-        <div className="max-w-[520px]">
+        <div className="max-w-[760px]">
           <div className="flex items-center gap-3 text-xs font-medium tracking-wide text-[#466284]">
             <span className="tabular-nums">05</span>
             <span className="h-px w-8 bg-[#2b6cb0]/35" aria-hidden="true" />
@@ -68,11 +53,11 @@ export default function ContactSection() {
             id="heading-flight"
             className="font-display mt-4 text-5xl sm:text-[3.5rem] font-semibold leading-[1.04] tracking-tight text-[#132640] text-balance"
           >
-            Let’s create something light and lasting together
+            Contact me
           </h2>
 
           <p className="mt-4 text-[15px] leading-relaxed text-[#2d4868] max-w-[46ch]">
-            {PORTFOLIO_PROFILE.availability}. Write for engineering roles, freelance collaborations, or simply to say hello.
+            {PORTFOLIO_PROFILE.availability}. Send me a message about a role, collaboration, or project.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-5 pb-6 border-b border-[#2b6cb0]/18">
@@ -102,27 +87,7 @@ export default function ContactSection() {
             </button>
           </div>
 
-          {submittedData ? (
-            <div className="mt-8 space-y-5" role="status" aria-live="polite">
-              <div className="border-b border-[#2b6cb0]/18 pb-6">
-                <p className="font-display text-3xl font-semibold text-[#132640]">
-                  Message ready to send
-                </p>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#2d4868]">
-                  Thank you, <span className="font-semibold text-[#132640]">{submittedData.name}</span>. Your note from{' '}
-                  <span className="font-medium text-[#132640]">{submittedData.email}</span> has been captured locally. Connect this form to your preferred email service when you publish.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="text-sm font-medium text-[#1f5590] underline decoration-[#2b6cb0]/40 underline-offset-4 transition-colors hover:text-[#132640] cursor-pointer"
-              >
-                Send another message
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
               <div>
                 <label
                   htmlFor="contact-name"
@@ -209,15 +174,14 @@ export default function ContactSection() {
                   type="submit"
                   className="group inline-flex items-center gap-2.5 rounded-full bg-[#1f5590] px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#174070] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b6cb0] cursor-pointer whitespace-nowrap"
                 >
-                  <span>Send Message</span>
+                  <span>Continue to email</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
-                <p className="text-xs text-[#466284]">
-                  Replies usually within 1–2 days
+                <p className="max-w-[35ch] text-xs leading-relaxed text-[#466284]">
+                  This opens an email draft addressed to {PORTFOLIO_PROFILE.email}. Press Send in your email app to deliver it.
                 </p>
               </div>
-            </form>
-          )}
+          </form>
 
           <footer className="mt-12 pt-5 border-t border-[#2b6cb0]/14 flex flex-wrap items-center justify-between gap-4 text-xs text-[#466284]">
             <span>© {new Date().getFullYear()} {PORTFOLIO_PROFILE.name}</span>

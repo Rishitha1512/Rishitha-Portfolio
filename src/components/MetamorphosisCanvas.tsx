@@ -259,6 +259,9 @@ export default function MetamorphosisCanvas({
       const pose = computeMetamorphosisState(smoothedProgress);
 
       const isNarrow = camera.aspect < 0.85;
+      const isCompact = camera.aspect < 1.3;
+      stageGroup.scale.setScalar(isNarrow ? 0.48 : isCompact ? 0.58 : 0.56);
+      stageGroup.position.x = isNarrow ? 0.55 : isCompact ? 0.95 : 2.0;
       const anchorX = isNarrow ? 0.0 : pose.butterflyOffset.x;
       const anchorY = isNarrow ? pose.butterflyOffset.y * 0.4 + 0.55 : pose.butterflyOffset.y;
 
@@ -407,14 +410,14 @@ export default function MetamorphosisCanvas({
         className="absolute inset-0 pointer-events-none hidden md:block"
         style={{
           background:
-            'linear-gradient(90deg, rgba(216,229,242,0.72) 0%, rgba(216,229,242,0.38) 32%, rgba(216,229,242,0.0) 56%)',
+            'linear-gradient(90deg, rgba(216,229,242,0.88) 0%, rgba(216,229,242,0.76) 42%, rgba(216,229,242,0.46) 64%, rgba(216,229,242,0.04) 88%)',
         }}
       />
       <div
         className="absolute inset-0 pointer-events-none md:hidden"
         style={{
           background:
-            'linear-gradient(180deg, rgba(216,229,242,0.16) 0%, rgba(216,229,242,0.62) 48%, rgba(216,229,242,0.78) 100%)',
+            'linear-gradient(180deg, rgba(216,229,242,0.42) 0%, rgba(216,229,242,0.72) 24%, rgba(216,229,242,0.88) 60%, rgba(216,229,242,0.96) 100%)',
         }}
       />
       {contextError && (

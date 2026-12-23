@@ -1,17 +1,22 @@
+import eventSyncPreview from '../../images/eventsync preview.png';
+import bookBuddyPreview from '../../images/bookbuddy preview.png';
+import hackHivePreview from '../../images/hackhive-preview.png';
+
 export type StageId = 'caterpillar' | 'chrysalis' | 'emerging' | 'butterfly' | 'flight';
 
 export interface ProjectItem {
   id: string;
   index: string;
   title: string;
-  category: 'Web Apps' | '3D & UI' | 'Backend';
-  year: string;
+  category: 'Web Apps' | 'AI & RAG' | 'Collaboration';
+  period: string;
   role: string;
   summary: string;
+  previewImage: string;
   details: string;
   highlights: string[];
   stack: string[];
-  liveUrl: string;
+  liveUrl?: string;
   repoUrl: string;
 }
 
@@ -39,155 +44,152 @@ export interface CoCurricularItem {
 }
 
 export const PORTFOLIO_PROFILE = {
-  name: 'Your Name',
-  shortMark: 'Your Name',
-  title: 'Software Engineer & Creative Developer',
-  location: 'City, Country',
-  email: 'hello@yourname.dev',
-  availability: 'Open to full-time roles and creative collaborations',
-  tagline: 'Crafting calm, thoughtful software that evolves from curiosity to effortless flight.',
-  bio: 'Replace this introduction with a short note about who you are, what you love building, and the kind of problems that excite you most. This opening caterpillar chapter represents curiosity, learning, and steady growth before the transformation ahead.',
+  name: 'Rishitha Katragadda',
+  shortMark: 'Rishitha Katragadda',
+  title: 'Full-Stack Developer & Software Product Engineering Student',
+  location: 'Bengaluru, India',
+  email: 'rishithak2018@gmail.com',
+  availability: 'Currently pursuing a B.Tech and building full-stack projects',
+  tagline: 'Building thoughtful web applications, from polished interfaces to reliable backends.',
+  bio: 'I’m a Software Product Engineering student at CHRIST (Deemed to be University), with hands-on experience building full-stack products and AI-powered applications. I enjoy turning complex workflows into useful, responsive experiences with React, Next.js, Node.js, and data-driven backends.',
   socials: [
-    { label: 'GitHub', href: '#contact', handle: 'github.com/yourusername' },
-    { label: 'LinkedIn', href: '#contact', handle: 'linkedin.com/in/yourusername' },
-    { label: 'Resume', href: '#contact', handle: 'Download CV (PDF)' },
+    { label: 'GitHub', href: 'https://github.com/Rishitha1512', handle: 'github.com/Rishitha1512' },
   ],
 };
 
 export const EXPERIENCE_DATA: ExperienceItem = {
-  company: 'Company Name Placeholder',
-  role: 'Software Engineer (Role Title)',
-  duration: '1 Year',
-  period: 'Month 20XX – Month 20XX',
-  location: 'City / Hybrid',
+  company: 'Morgan Stanley',
+  role: 'Technology Apprentice',
+  duration: '1 year',
+  period: 'Aug 2025 – Aug 2026',
+  location: 'Bengaluru · Hybrid',
   overview:
-    'Spent one focused year contributing across product engineering, interface polish, and reliable backend services—turning early foundations into features shipped to real users.',
+    'Built and modernized internal application experiences, contributing across React and TypeScript interfaces, REST API integrations, PostgreSQL, data visualization, and automated testing.',
   achievements: [
-    'Replace with your top contribution — e.g., designed and shipped a core workflow that improved user completion time by XX%.',
-    'Replace with a collaboration or system highlight — e.g., refactored shared components and API integrations to reduce latency and maintenance overhead.',
-    'Replace with a quality or ownership milestone — e.g., wrote automated tests, participated in code reviews, and guided smooth production releases.',
+    'Migrated a legacy shell-based application into a modern React single-page application and worked with PostgreSQL.',
+    'Converted 3 pages and a 50+ row table into visualizations, including an interactive scatter plot using Highcharts.',
+    'Built a reusable date-range picker with URL persistence across 4 pages and achieved 80% test coverage across 6 pages using Vitest and Jest.',
   ],
-  technologies: ['TypeScript', 'React', 'Node.js', 'REST APIs', 'SQL', 'Git & CI/CD'],
+  technologies: ['React', 'TypeScript', 'REST APIs', 'PostgreSQL', 'Highcharts', 'Vitest · Jest'],
+};
+
+export const EDUCATION_DATA = {
+  degree: 'B.Tech in Software Product Engineering',
+  institution: 'CHRIST (Deemed to be University)',
+  period: '2024 – 2028',
+  location: 'Bengaluru, Karnataka',
+  result: 'CGPA: 10/10',
 };
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: 'project-one',
+    id: 'eventsync',
     index: '01',
-    title: 'Project Title One',
-    category: 'Web Apps',
-    year: '2026',
-    role: 'Full-Stack Developer',
-    summary: 'A concise placeholder for your flagship web application, describing the problem solved and who it helps.',
+    title: 'EventSync',
+    category: 'Collaboration',
+    period: 'Academic project',
+    role: 'Co-developed',
+    summary:
+      'A campus event coordination app for organising volunteer boards, assigning duties, tracking progress, and chatting in real time.',
+    previewImage: eventSyncPreview,
     details:
-      'Use this expanded overview to walk through architecture decisions, key challenges you navigated, user feedback, and what you would build next. Swap in real screenshots or live links whenever you are ready.',
+      'Co-developed EventSync, a full-stack platform that brings campus event organisers and volunteers together. Organisers create boards and assign duties; volunteers join with invitation codes and submit progress updates. PostgreSQL stores board, duty, update, and chat data, while board-level roles govern access.',
     highlights: [
-      'Placeholder metric: Served X,XXX active users or reduced manual steps by XX%.',
-      'Clean responsive frontend paired with structured data persistence.',
-      'Designed with accessible navigation, fast loading, and thoughtful empty states.',
+      'Containerized the backend and PostgreSQL with Docker Compose, including a persistent database volume and health check.',
+      'Implemented Google OAuth sign-in with backend verification and JWTs for protected REST endpoints and authenticated Socket.IO connections.',
+      'Built real-time, board-scoped chat with Socket.IO and persistent PostgreSQL message history.',
+      'Added board-based organiser and volunteer permissions, duty assignments, and progress history.',
     ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/yourusername/project-one',
+    stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'Docker Compose', 'Google OAuth', 'JWT', 'Socket.IO'],
+    liveUrl: 'https://eventtracker-frontend-426m.onrender.com/',
+    repoUrl: 'https://github.com/kalviumcommunity/2627SPR0I-EventTracker',
   },
   {
-    id: 'project-two',
+    id: 'hackhive',
     index: '02',
-    title: 'Project Title Two',
-    category: '3D & UI',
-    year: '2025',
-    role: 'Design & Frontend Engineer',
-    summary: 'An interactive visual experiment or creative interface highlighting motion, spatial craft, and tactile detail.',
-    details:
-      'Describe how you combined visual aesthetics with smooth frame pacing, custom shaders or transitions, and intuitive controls so the experience feels airy and effortless across devices.',
-    highlights: [
-      'Built custom procedural visuals with smooth scroll-driven transitions.',
-      'Balanced rich visual fidelity with responsive mobile layouts.',
-      'Focused on crisp typographic hierarchy and reduced-motion accessibility.',
-    ],
-    stack: ['Three.js', 'WebGL', 'React', 'CSS Motion'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/yourusername/project-two',
-  },
-  {
-    id: 'project-three',
-    index: '03',
-    title: 'Project Title Three',
-    category: 'Backend',
-    year: '2025',
-    role: 'Backend Developer',
-    summary: 'A reliable API, automation pipeline, or data service built for clarity, safety, and predictable performance.',
-    details:
-      'Explain your schema design, validation strategy, error handling, and how you tested critical paths to keep the service dependable under real-world traffic.',
-    highlights: [
-      'Structured modular endpoints with strict input validation and clear responses.',
-      'Improved query efficiency and added automated test coverage.',
-      'Documented setup steps cleanly for quick teammate onboarding.',
-    ],
-    stack: ['Node.js', 'Express', 'SQL', 'Docker'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/yourusername/project-three',
-  },
-  {
-    id: 'project-four',
-    index: '04',
-    title: 'Project Title Four',
+    title: 'HackHive',
     category: 'Web Apps',
-    year: '2024',
-    role: 'Solo Builder',
-    summary: 'A focused productivity utility or personal project born from curiosity and refined through iteration.',
+    period: 'Oct 2026 – Nov 2026',
+    role: 'Co-developed',
+    summary:
+      'A hackathon discovery and team-matching platform with GitHub-based skill extraction and private team workspaces.',
+    previewImage: hackHivePreview,
     details:
-      'Share the spark behind this project, how you scoped the MVP, and the practical lessons you took forward into your engineering practice.',
+      'Co-developed a full-stack platform that helps students find hackathons and teammates. It analyzes linked GitHub repositories to identify skills, matches students with teams, and supports applications and private workspaces. PostgreSQL functions and triggers enforce key membership and team-capacity rules.',
     highlights: [
-      'Went from initial sketch to working prototype in X weeks.',
-      'Clean local-first interactions with zero unnecessary friction.',
-      'Iterated on interface clarity after gathering feedback from peers.',
+      'Extracted and consolidated technical skills from GitHub repository metadata, languages, and dependencies.',
+      'Enforced team capacity and single-team membership using PostgreSQL functions and triggers.',
+      'Added database-backed per-user and global rate limits for GitHub API requests.',
+      'Built private team workspaces with persistent real-time chat using Supabase Realtime.',
     ],
-    stack: ['TypeScript', 'Vite', 'React', 'Testing'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/yourusername/project-four',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Google OAuth'],
+    liveUrl: 'https://hackhive-zeta.vercel.app/',
+    repoUrl: 'https://github.com/Rishitha1512/HackHive',
+  },
+  {
+    id: 'bookbuddy',
+    index: '03',
+    title: 'BookBuddy',
+    category: 'AI & RAG',
+    period: 'Jun 2026 – Jul 2026',
+    role: 'Full-Stack Developer',
+    summary:
+      'An AI PDF assistant that answers document-specific questions with page-level citations and persistent chat history.',
+    previewImage: bookBuddyPreview,
+    details:
+      'Built BookBuddy as a full-stack AI assistant for asking questions about PDFs. Its RAG pipeline extracts and chunks document text, stores embeddings in Qdrant, retrieves relevant passages, and uses Google Gemini to generate grounded answers with page-level citations. Clerk authentication keeps each user’s document library and conversations separate.',
+    highlights: [
+      'Implemented document-scoped retrieval, page-level source citations, and persistent per-document chat history.',
+      'Added a 10 MB PDF upload limit, a 10-document library limit, and per-user chat usage restrictions.',
+      'Created 6 Clerk-authenticated REST API endpoints for document upload, library management, and chat.',
+      'Deployed the Next.js frontend to Vercel and the Express backend to Render.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Node.js', 'Express', 'LangChain', 'MongoDB', 'Qdrant', 'Gemini', 'Clerk', 'AWS S3'],
+    liveUrl: 'https://ai-book-buddy-ten.vercel.app/',
+    repoUrl: 'https://github.com/Rishitha1512/AI-Book-Buddy',
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'Python', 'HTML & CSS', 'SQL'],
+    items: ['Python', 'Java', 'C++', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'],
   },
   {
-    category: 'Frontend & Creative',
-    items: ['React', 'Tailwind CSS', 'Three.js / WebGL', 'Accessible UI', 'Motion Design'],
+    category: 'Frontend',
+    items: ['React', 'Next.js', 'Tailwind CSS'],
   },
   {
-    category: 'Backend & Data',
-    items: ['Node.js', 'Express', 'REST APIs', 'Relational Databases', 'Authentication'],
+    category: 'Backend & AI',
+    items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.IO', 'LangChain', 'Multer', 'RAG'],
   },
   {
-    category: 'Workflow & Tools',
-    items: ['Git & GitHub', 'Automated Testing', 'Vite', 'Figma', 'Cloud Deployment'],
+    category: 'Databases & Authentication',
+    items: ['PostgreSQL', 'MongoDB', 'Supabase', 'Qdrant', 'Clerk', 'Google OAuth', 'JWT', 'bcrypt'],
+  },
+  {
+    category: 'Tools & Delivery',
+    items: ['Git', 'GitHub', 'Docker', 'VS Code', 'Vercel', 'Render', 'Postman', 'Figma', 'Jira', 'Vitest', 'Jest'],
   },
 ];
 
 export const CO_CURRICULAR_DATA: CoCurricularItem[] = [
   {
-    title: 'Club or Chapter Role Placeholder',
-    organization: 'University Tech Society / Community',
-    period: '20XX – 20XX',
-    description:
-      'Organized peer workshops, mentored new members, and helped host collaborative project showcases.',
+    title: 'Smart India Hackathon 2024',
+    organization: 'Hackathon',
+    period: '2024',
+    description: 'Developed a chatbot-based ticketing system for government museums.',
   },
   {
-    title: 'Hackathon or Competition Highlight',
-    organization: 'Event Name Placeholder',
-    period: '20XX',
-    description:
-      'Collaborated in a small multidisciplinary team to design, build, and pitch a working prototype under tight deadlines.',
+    title: 'Certifications',
+    organization: 'HackerRank',
+    period: 'Problem Solving (Basic) · SQL (Basic)',
+    description: 'Completed HackerRank certifications in foundational problem solving and SQL.',
   },
   {
-    title: 'Volunteering & Creative Pursuit',
-    organization: 'Initiative or Personal Interest',
-    period: 'Ongoing',
-    description:
-      'Replace with music, design, sports, writing, open-source contributions, or community volunteering that rounds out your story.',
+    title: 'Model United Nations',
+    organization: 'Extracurricular',
+    period: 'Two conferences',
+    description: 'Participated in two Model United Nations conferences.',
   },
 ];

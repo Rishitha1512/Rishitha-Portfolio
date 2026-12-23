@@ -1,17 +1,17 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import BottomDock, { type ScrubberHandle } from './components/BottomDock';
 import ContactSection from './components/ContactSection';
 import MetamorphosisCanvas from './components/MetamorphosisCanvas';
-import ProjectModal from './components/ProjectModal';
+import ProjectShowcase from './components/ProjectShowcase';
 import TopNav from './components/TopNav';
 import {
   CO_CURRICULAR_DATA,
+  EDUCATION_DATA,
   EXPERIENCE_DATA,
   PORTFOLIO_PROFILE,
   PROJECTS_DATA,
   SKILL_GROUPS,
-  type ProjectItem,
   type StageId,
 } from './data/portfolio';
 import {
@@ -20,22 +20,12 @@ import {
   getStageById,
 } from './scene/metamorphosisMath';
 
-const PROJECT_FILTERS = ['All', 'Web Apps', '3D & UI', 'Backend'] as const;
-type ProjectFilter = (typeof PROJECT_FILTERS)[number];
-
 export default function App() {
   const progressRef = useRef(0);
   const activeStageRef = useRef<StageId>('caterpillar');
   const scrubberHandleRef = useRef<ScrubberHandle | null>(null);
 
   const [activeStage, setActiveStage] = useState<StageId>('caterpillar');
-  const [projectFilter, setProjectFilter] = useState<ProjectFilter>('All');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-
-  const filteredProjects = useMemo(() => {
-    if (projectFilter === 'All') return PROJECTS_DATA;
-    return PROJECTS_DATA.filter((p) => p.category === projectFilter);
-  }, [projectFilter]);
 
   useEffect(() => {
     let rafId = 0;
@@ -117,8 +107,8 @@ export default function App() {
           aria-labelledby="heading-caterpillar"
           className="min-h-[100vh] flex items-center px-6 pt-20 pb-24 md:px-12"
         >
-          <div className="mx-auto w-full max-w-[1360px]">
-            <div className="max-w-[500px]">
+          <div className="mx-auto w-full max-w-[1540px]">
+            <div className="max-w-[780px]">
               <div className="flex items-center gap-3 text-xs font-medium tracking-wide text-[#466284]">
                 <span className="tabular-nums">01</span>
                 <span className="h-px w-10 bg-[#2b6cb0]/35" aria-hidden="true" />
@@ -138,11 +128,11 @@ export default function App() {
                 <span className="text-[#466284] font-normal">{PORTFOLIO_PROFILE.location}</span>
               </p>
 
-              <p className="font-display mt-6 text-2xl sm:text-[1.65rem] italic font-normal leading-snug text-[#284467] max-w-[34ch]">
+              <p className="font-display mt-6 text-2xl sm:text-[1.65rem] italic font-normal leading-snug text-[#284467] max-w-[48ch]">
                 “{PORTFOLIO_PROFILE.tagline}”
               </p>
 
-              <p className="mt-5 text-[15px] leading-relaxed text-[#2d4868] max-w-[46ch]">
+              <p className="mt-5 max-w-[68ch] text-[15px] leading-relaxed text-[#2d4868]">
                 {PORTFOLIO_PROFILE.bio}
               </p>
 
@@ -178,8 +168,8 @@ export default function App() {
           aria-labelledby="heading-chrysalis"
           className="min-h-[100vh] flex items-center px-6 pt-20 pb-24 md:px-12"
         >
-          <div className="mx-auto w-full max-w-[1360px]">
-            <div className="max-w-[520px]">
+          <div className="mx-auto w-full max-w-[1540px]">
+            <div className="max-w-[920px]">
               <div className="flex items-center gap-3 text-xs font-medium tracking-wide text-[#466284]">
                 <span className="tabular-nums">02</span>
                 <span className="h-px w-10 bg-[#2b6cb0]/35" aria-hidden="true" />
@@ -190,7 +180,7 @@ export default function App() {
                 id="heading-chrysalis"
                 className="font-display mt-4 text-5xl sm:text-[3.5rem] font-semibold leading-[1.03] tracking-tight text-[#132640] text-balance"
               >
-                First year in the field
+                Experience & education
               </h2>
 
               <div className="relative mt-9 pl-7">
@@ -239,103 +229,59 @@ export default function App() {
                 <p className="mt-7 pt-4 border-t border-[#2b6cb0]/14 text-xs tracking-wide text-[#466284]">
                   {EXPERIENCE_DATA.technologies.join(' · ')}
                 </p>
+
+                <div className="mt-7 border-t border-[#2b6cb0]/14 pt-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-2xl font-semibold text-[#132640]">
+                      {EDUCATION_DATA.degree}
+                    </h3>
+                    <span className="text-xs font-semibold text-[#1f5590] tabular-nums">
+                      {EDUCATION_DATA.period}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-[#466284]">
+                    {EDUCATION_DATA.institution}
+                    <span className="mx-2" aria-hidden="true">·</span>
+                    {EDUCATION_DATA.location}
+                  </p>
+                  <p className="mt-2 text-sm font-medium text-[#1f5590]">
+                    {EDUCATION_DATA.result}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Stage 3: Adult Emerging — Open Hairline Monograph Project Index (No Boxes) */}
+        {/* Stage 3: Adult Emerging — Circular single-project showcase */}
         <section
           id="emerging"
           aria-labelledby="heading-emerging"
           className="min-h-[100vh] flex items-center px-6 pt-20 pb-24 md:px-12"
         >
-          <div className="mx-auto w-full max-w-[1360px]">
-            <div className="max-w-[560px]">
+          <div className="mx-auto w-full max-w-[1540px]">
+            <div className="max-w-[920px]">
               <div className="flex items-center gap-3 text-xs font-medium tracking-wide text-[#466284]">
                 <span className="tabular-nums">03</span>
                 <span className="h-px w-10 bg-[#2b6cb0]/35" aria-hidden="true" />
                 <span>Adult Emerging</span>
               </div>
 
-              <div className="mt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="mt-4">
                 <h2
                   id="heading-emerging"
                   className="font-display text-5xl sm:text-[3.5rem] font-semibold leading-[1.03] tracking-tight text-[#132640]"
                 >
-                  Selected works
+                  Selected projects
                 </h2>
-
-                {/* Open underline filter tabs — zero enclosing pill box */}
-                <div
-                  className="flex flex-wrap items-center gap-5"
-                  role="group"
-                  aria-label="Filter projects by category"
-                >
-                  {PROJECT_FILTERS.map((filter) => {
-                    const active = projectFilter === filter;
-                    return (
-                      <button
-                        key={filter}
-                        type="button"
-                        onClick={() => setProjectFilter(filter)}
-                        aria-pressed={active}
-                        className={`relative pb-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b6cb0] ${
-                          active
-                            ? 'text-[#132640]'
-                            : 'text-[#547093] hover:text-[#132640]'
-                        }`}
-                      >
-                        {filter}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#2b6cb0] transition-all duration-200 ${
-                            active ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-50'
-                          }`}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
+                <p className="mt-2 text-sm text-[#466284]">
+                  A closer look at what I’ve been building
+                </p>
               </div>
 
-              <div className="mt-8 border-t border-[#2b6cb0]/20">
-                {filteredProjects.map((project) => (
-                  <button
-                    key={project.id}
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="group block w-full border-b border-[#2b6cb0]/16 py-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b6cb0] cursor-pointer"
-                  >
-                    <div className="flex items-start gap-5">
-                      <span className="font-display text-3xl font-medium leading-none text-[#2b6cb0]/75 group-hover:text-[#1f5590] transition-colors tabular-nums pt-0.5 shrink-0">
-                        {project.index}
-                      </span>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold leading-tight text-[#132640] transition-transform duration-200 group-hover:translate-x-1">
-                            {project.title}
-                          </h3>
-                          <ArrowUpRight className="h-4 w-4 shrink-0 text-[#4f6d90] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1f5590]" />
-                        </div>
-
-                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#2d4868] max-w-[50ch]">
-                          {project.summary}
-                        </p>
-
-                        <p className="mt-2 text-xs text-[#4f6d90]">
-                          <span>{project.category}</span>
-                          <span className="mx-2" aria-hidden="true">·</span>
-                          <span className="tabular-nums">{project.year}</span>
-                          <span className="mx-2" aria-hidden="true">·</span>
-                          <span>{project.stack.join(' · ')}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
+              <ProjectShowcase
+                projects={PROJECTS_DATA}
+              />
             </div>
           </div>
         </section>
@@ -346,8 +292,8 @@ export default function App() {
           aria-labelledby="heading-butterfly"
           className="min-h-[100vh] flex items-center px-6 pt-20 pb-24 md:px-12"
         >
-          <div className="mx-auto w-full max-w-[1360px]">
-            <div className="max-w-[540px]">
+          <div className="mx-auto w-full max-w-[1540px]">
+            <div className="max-w-[900px]">
               <div className="flex items-center gap-3 text-xs font-medium tracking-wide text-[#466284]">
                 <span className="tabular-nums">04</span>
                 <span className="h-px w-10 bg-[#2b6cb0]/35" aria-hidden="true" />
@@ -358,7 +304,7 @@ export default function App() {
                 id="heading-butterfly"
                 className="font-display mt-3 text-4xl sm:text-[3.25rem] font-semibold leading-[1.03] tracking-tight text-[#132640] text-balance"
               >
-                Craft & life beyond code
+                Skills & life beyond code
               </h2>
 
               {/* Staggered asymmetric typographic columns drifting across open mist */}
@@ -381,7 +327,7 @@ export default function App() {
               {/* Co-curricular chronicle anchored by whisper-thin hairlines */}
               <div className="mt-7 border-t border-[#2b6cb0]/18 pt-5">
                 <h3 className="font-display text-2xl font-semibold text-[#132640]">
-                  Co-curricular & community
+                  Achievements & beyond code
                 </h3>
                 <div className="mt-3.5 space-y-3.5">
                   {CO_CURRICULAR_DATA.map((item) => (
@@ -423,11 +369,6 @@ export default function App() {
         scrubberHandleRef={scrubberHandleRef}
       />
 
-      {/* Project Monograph Detail Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </div>
   );
 }

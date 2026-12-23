@@ -48,7 +48,7 @@ export default function BottomDock({
       <div className="w-[min(600px,94vw)] flex flex-col items-center">
         {!collapsed && (
           <div className="pointer-events-auto w-full">
-            <div className="flex items-center justify-between gap-2">
+            <div className="hidden items-center justify-between gap-2 sm:flex">
               {METAMORPHOSIS_STAGES.map((stage) => {
                 const active = stage.id === activeStage;
                 return (

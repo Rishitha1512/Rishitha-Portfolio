@@ -46,12 +46,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#4c6687] pr-12">
+        <div className="flex flex-wrap items-center gap-2 pr-12 text-xs text-[#4c6687]">
           <span className="tabular-nums">{project.index}</span>
           <span aria-hidden="true">·</span>
           <span>{project.category}</span>
           <span aria-hidden="true">·</span>
-          <span className="tabular-nums">{project.year}</span>
+          <span>{project.period}</span>
           <span aria-hidden="true">·</span>
           <span>{project.role}</span>
         </div>
@@ -63,6 +63,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.title}
         </h3>
 
+        <div className="mt-5 overflow-hidden rounded-xl border border-[#2b6cb0]/12 bg-[#e6eff8]">
+          <img
+            src={project.previewImage}
+            alt={`${project.title} application preview`}
+            className="max-h-64 w-full object-cover object-top"
+          />
+        </div>
+
+        <p className="mt-5 text-sm font-medium leading-relaxed text-[#1f5590]">
+          {project.summary}
+        </p>
         <p className="mt-4 text-[15px] leading-relaxed text-[#334e6f]">
           {project.details}
         </p>
@@ -91,15 +102,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b6cb0] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f5590] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b6cb0]"
-          >
-            Live Preview
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2b6cb0] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f5590] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b6cb0]"
+            >
+              Live Preview
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          )}
           <a
             href={project.repoUrl}
             target="_blank"
